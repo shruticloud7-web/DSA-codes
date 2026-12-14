@@ -3,7 +3,7 @@ from itertools import permutations
 
 class PizzaDelivery:
 
-    def _init_(self):
+    def __init__(self):
         self.graph = {
             'Shop': {'A': 3, 'B': 2},
             'A': {'Shop': 4, 'B': 1, 'C': 5},
