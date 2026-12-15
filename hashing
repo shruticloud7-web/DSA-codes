@@ -1,75 +1,58 @@
-class HashTable:
+n=10
+ht=[[] for i in range(n)]
 
-    def _init_(self):
-        self.size = 10
-        self.table = [[] for _ in range(self.size)]
+def insert(key):
+    index=key%n
+    ht[index].append(key)
+    print(key ,"is inserted at index", index)
 
-    def hash_function(self, key):
-        return key % self.size
+def search(key):
+    index=key%n
+    if key in ht[index]:
+        print(key ,"found at index",index)
+    else:
+        print(key,"not found")
 
-    def insert(self, key, value):
-        index = self.hash_function(key)
+def delete(key):
+    index=key%n
+    if key in ht[index]:
+        ht[index].remove(key)
+        print(key,"removed")
+    else:
+        print(key,"not found")
 
-        for i, (k, v) in enumerate(self.table[index]):
-            if k == key:
-                self.table[index][i] = (key, value)
-                print("Key updated successfully")
-                return
-
-        self.table[index].append((key, value))
-        print("Key inserted successfully")
-
-    def search(self, key):
-        index = self.hash_function(key)
-
-        for k, v in self.table[index]:
-            if k == key:
-                print("Value:", v)
-                return
-
-        print("Key not found")
-
-    def delete(self, key):
-        index = self.hash_function(key)
-
-        for item in self.table[index]:
-            if item[0] == key:
-                self.table[index].remove(item)
-                print("Key deleted successfully")
-                return
-
-        print("Key not found")
-
-    def display(self):
-        for i in range(self.size):
-            print(i, ":", self.table[i])
-
-
-h = HashTable()
+def display():
+    for i in range(n):
+        print(i,":",ht[i])
 
 while True:
-    print("\n1.Insert 2.Search 3.Delete 4.Display 5.Exit")
+    print("1.insert")
+    print("2.search")
+    print("3.delete")
+    print("4.display")
+    print("5.exit")
+    ch=int(input("enter a number:"))
 
-    choice = int(input("Enter choice: "))
+    if ch==1:
+        e=int(input("enter a number:"))
+        insert(e)
 
-    if choice == 1:
-        key = int(input("Enter key: "))
-        value = input("Enter value: ")
-        h.insert(key, value)
+    elif ch==2:
+        s=int(input("enter the number to search:"))
+        search(s)
 
-    elif choice == 2:
-        key = int(input("Enter key: "))
-        h.search(key)
+    elif ch==3:
+        d=int(input("enter a number to delete:"))
+        delete(d)
 
-    elif choice == 3:
-        key = int(input("Enter key: "))
-        h.delete(key)
+    elif ch==4:
+        print("the given hash table is:")
+        display()
 
-    elif choice == 4:
-        h.display()
-
-    elif choice == 5:
+    elif ch==5:
+        print("the programme end")
+        print("============END=============")
         break
 
     else:
-        print("Invalid choice")
+        print("invalid input")
